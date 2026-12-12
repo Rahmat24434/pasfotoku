@@ -39,7 +39,7 @@ async function bukaGzip(bytes) {
   return new Uint8Array(await new Response(aliran).arrayBuffer());
 }
 
-async function mulai(berkas) {
+async function mulai(berkas, utasDiminta) {
   const total = berkas.reduce((a, b) => a + b.size, 0);
   let didapat = 0;
   let terakhir = 0;
@@ -54,12 +54,18 @@ async function mulai(berkas) {
   const [wasmGz, matteBytes, wajahBytes] = await Promise.all(berkas.map((b) => unduh(b, tambah)));
   kirim({ jenis: 'tahap', tahap: 'siapkan' });
   ort.env.logLevel = 'error';
-  ort.env.wasm.numThreads = 1;
+  const utas = self.crossOriginIsolated ? Math.max(1, Math.min(4, utasDiminta || 1)) : 1;
+  ort.env.wasm.numThreads = utas;
   ort.env.wasm.wasmBinary = await bukaGzip(wasmGz);
   const opsi = { executionProviders: ['wasm'], graphOptimizationLevel: 'all' };
-  const matte = await ort.InferenceSession.create(matteBytes, opsi);
-  const wajah = await ort.InferenceSession.create(wajahBytes, opsi);
-  sesi = { matte, wajah };
+  try {
+    const matte = await ort.InferenceSession.create(matteBytes, opsi);
+    const wajah = await ort.InferenceSession.create(wajahBytes, opsi);
+    sesi = { matte, wajah, utas };
+  } catch (err) {
+    if (utas > 1) throw new Error('UTAS_GAGAL:' + ((err && err.message) || err));
+    throw err;
+  }
 }
 
 // ---------- deteksi wajah (UltraFace RFB-320, masukan 320x240 yang sudah diberi bingkai) ----------
@@ -351,11 +357,14 @@ async function proses(p) {
     x[2 * np + i] = d[j + 2] / 127.5 - 1;
   }
   kirim({ jenis: 'tahap', tahap: 'pisah' });
+  const t0 = performance.now();
   const keluar = await sesi.matte.run({ input: new ort.Tensor('float32', x, [1, 3, nh, nw]) });
   const mentah = keluar.output.data;
+  const t1 = performance.now();
 
   const W = kerja.w, H = kerja.h;
   const daftar = await cariWajah(masukWajah);
+  const t2 = performance.now();
   let wajah = null;
   if (daftar.length) {
     // wajah utama: besar, yakin, dan dekat tengah
@@ -389,6 +398,7 @@ async function proses(p) {
     jumlahWajah: daftar.length,
     puncak: puncakNet / ky,
     tubuh: keKerja(rapi.kotak),
+    waktu: { utas: sesi.utas, matte: Math.round(t1 - t0), wajah: Math.round(t2 - t1), pasca: Math.round(performance.now() - t2) },
   };
 }
 
@@ -396,7 +406,7 @@ self.onmessage = async (e) => {
   const { id, jenis } = e.data;
   try {
     if (jenis === 'mulai') {
-      if (!siap) siap = mulai(e.data.berkas);
+      if (!siap) siap = mulai(e.data.berkas, e.data.utas);
       await siap;
       kirim({ id, jenis: 'selesai' });
     } else if (jenis === 'proses') {

@@ -38,7 +38,7 @@ const S = {
 const alat = $('#alat');
 
 // ---------------------------------------------------------------- pekerja AI
-let pekerja = null, nomor = 0, siapAI = null;
+let pekerja = null, nomor = 0, siapAI = null, tanpaUtas = false, disentuh = false;
 const tunggu = new Map();
 function pekerjaAI() {
   if (!pekerja) {
@@ -72,7 +72,18 @@ function minta(jenis, data = {}, transfer = []) {
 function siapkanAI() {
   if (!siapAI) {
     const berkas = cfg.berkas.map((b) => ({ url: new URL(b.url, document.baseURI).href, size: b.size }));
-    siapAI = minta('mulai', { berkas }).catch((e) => { siapAI = null; throw e; });
+    const utas = tanpaUtas ? 1 : Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 2) - 1));
+    siapAI = minta('mulai', { berkas, utas }).catch((e) => {
+      siapAI = null;
+      if (!tanpaUtas && String(e).startsWith('UTAS_GAGAL')) {
+        // multi-utas gagal di browser ini: ulangi dengan pekerja baru satu utas
+        tanpaUtas = true;
+        pekerja?.terminate();
+        pekerja = null;
+        return siapkanAI();
+      }
+      throw e;
+    });
   }
   return siapAI;
 }
@@ -93,7 +104,7 @@ function mulaiAlat() {
   pilihWarna(awalWarna, false);
   pilihUkuran(awalUkuran, false);
 
-  const niatPakai = () => { siapkanAI().catch(() => {}); };
+  const niatPakai = () => { disentuh = true; siapkanAI().catch(() => {}); };
   el.pilih.addEventListener('pointerdown', niatPakai, { once: true });
   el.pilih.addEventListener('click', () => el.berkas.click());
   el.ambil?.addEventListener('pointerdown', niatPakai, { once: true });
@@ -260,6 +271,7 @@ function gambarTerpotong(ctx, sumber, p, dw, dh) {
 
 async function muatFoto(file) {
   if (!file || alat.classList.contains('sibuk')) return;
+  disentuh = true;
   if (file.type && !file.type.startsWith('image/')) return status('Pilih berkas gambar, misalnya JPG atau PNG.', 'galat');
   status('Membuka foto…');
   let img;
@@ -298,6 +310,7 @@ async function muatFoto(file) {
     const potong = kanvas(W, H);
     potong.getContext('2d').putImageData(new ImageData(h.potongan, W, H), 0, 0);
     S.foto = { W, H, asli, potong, info: h };
+    if (h.waktu) console.info(`PasFotoku: AI ${h.waktu.matte} ms, wajah ${h.waktu.wajah} ms, rapikan ${h.waktu.pasca} ms, ${h.waktu.utas} utas`);
     S.zoom = 1; S.dx = 0; S.dy = 0; S.asli = false;
     el.zoom.value = 1;
     el.asli.setAttribute('aria-pressed', 'false');
@@ -577,5 +590,14 @@ function kalkulatorTahun() {
 if (alat) mulaiAlat();
 kalkulatorTahun();
 if ('serviceWorker' in navigator && window.isSecureContext) {
-  window.addEventListener('load', () => navigator.serviceWorker.register(cfg.sw).catch(() => {}));
+  window.addEventListener('load', () => {
+    // Kunjungan pertama belum terisolasi. Begitu service worker mengambil alih, muat ulang sekali
+    // agar AI bisa memakai beberapa utas, asalkan pengguna belum mulai memakai alat.
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!alat || window.crossOriginIsolated || disentuh || S.foto) return;
+      try { if (sessionStorage.getItem('pasfotoku-isolasi')) return; sessionStorage.setItem('pasfotoku-isolasi', '1'); } catch { return; }
+      location.reload();
+    });
+    navigator.serviceWorker.register(cfg.sw).catch(() => {});
+  });
 }

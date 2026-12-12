@@ -6,6 +6,17 @@ const INTI = __INTI__;
 const AI = __AI__;
 
 const lingkup = new URL(self.registration.scope);
+
+// Header isolasi lintas-origin: membuat AI boleh memakai beberapa utas (SharedArrayBuffer).
+// Semua aset situs ini berasal dari origin yang sama, jadi kebijakan ini aman.
+function isolasi(res) {
+  if (!res || res.status === 0 || res.type === 'opaqueredirect' || res.type === 'error') return res;
+  const h = new Headers(res.headers);
+  h.set('Cross-Origin-Opener-Policy', 'same-origin');
+  h.set('Cross-Origin-Embedder-Policy', 'require-corp');
+  h.set('Cross-Origin-Resource-Policy', 'same-origin');
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
+}
 const kunciAI = new Set(AI.map((u) => new URL(u, lingkup).href));
 
 self.addEventListener('install', (e) => {
@@ -34,10 +45,10 @@ self.addEventListener('fetch', (e) => {
   if (kunciAI.has(url.href)) {
     e.respondWith(caches.open(CACHE_AI).then(async (c) => {
       const ada = await c.match(req);
-      if (ada) return ada;
+      if (ada) return isolasi(ada);
       const res = await fetch(req);
       if (res.ok && res.status === 200) c.put(req, res.clone());
-      return res;
+      return isolasi(res);
     }));
     return;
   }
@@ -46,8 +57,8 @@ self.addEventListener('fetch', (e) => {
   if (req.mode === 'navigate') {
     e.respondWith(fetch(req).then((res) => {
       if (res.ok) { const salin = res.clone(); caches.open(CACHE_HALAMAN).then((c) => c.put(req, salin)); }
-      return res;
-    }).catch(() => caches.match(req, { ignoreSearch: true }).then((r) => r || caches.match(new URL('./', lingkup).href))));
+      return isolasi(res);
+    }).catch(() => caches.match(req, { ignoreSearch: true }).then((r) => r || caches.match(new URL('./', lingkup).href)).then(isolasi)));
     return;
   }
 
@@ -57,6 +68,6 @@ self.addEventListener('fetch', (e) => {
       if (res.ok && res.status === 200 && res.type === 'basic') { const salin = res.clone(); caches.open(CACHE_HALAMAN).then((c) => c.put(req, salin)); }
       return res;
     }).catch(() => ada);
-    return ada || segar;
+    return Promise.resolve(ada || segar).then(isolasi);
   }));
 });
