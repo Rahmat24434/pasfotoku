@@ -1,0 +1,29 @@
+{
+  "name": "PasFotoku: ganti latar pas foto",
+  "short_name": "PasFotoku",
+  "lang": "id",
+  "description": "Ganti latar pas foto jadi merah, biru, atau putih langsung di HP.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#E8EBEE",
+  "theme_color": "#172033",
+  "icons": [
+    {
+      "src": "assets/img/ikon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/img/ikon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/img/ikon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rahmat24434.github.io/pasfotoku/sitemap.xml
