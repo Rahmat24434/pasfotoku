@@ -556,7 +556,7 @@ def h_tentang(akar):
 
 def h_privasi(akar):
     return dict(
-        slug="privasi/", judul="Kebijakan Privasi PasFotoku", desk="PasFotoku memproses foto sepenuhnya di perangkatmu. Tidak ada unggahan, akun, atau pelacakan.",
+        slug="privasi/", judul="Kebijakan Privasi PasFotoku", desk="PasFotoku memproses foto sepenuhnya di perangkatmu. Foto tidak diunggah, tanpa akun, dan tanpa cookie.",
         alat=kepala_artikel("Kebijakan privasi", "Singkatnya: fotomu tidak pernah meninggalkan perangkatmu."),
         jenis="artikel",
         isi="""
@@ -565,8 +565,8 @@ def h_privasi(akar):
   <p>Foto yang kamu pilih dibuka dan diproses oleh browser di perangkatmu sendiri. PasFotoku tidak punya server untuk menerima foto, jadi foto tidak diunggah, tidak disimpan, dan tidak bisa dilihat oleh siapa pun selain kamu. Setelah halaman ditutup, foto hilang dari memori browser.</p>
   <h2>Bahan AI yang tersimpan</h2>
   <p>Saat pertama dipakai, browser mengunduh model AI dari situs ini lalu menyimpannya di penyimpanan browser supaya pemakaian berikutnya cepat. Kamu bisa menghapusnya kapan saja dengan menghapus data situs di pengaturan browser.</p>
-  <h2>Pelacakan</h2>
-  <p>PasFotoku tidak memakai cookie, iklan, atau alat analitik. Situs ini dihosting di GitHub Pages; seperti layanan hosting lain, GitHub dapat mencatat data teknis kunjungan seperti alamat IP sesuai kebijakan privasinya.</p>
+  <h2>Cookie dan statistik</h2>
+  <p>PasFotoku tidak memakai cookie atau iklan. Untuk mengetahui jumlah pengunjung dan fitur yang paling sering dipakai, situs ini mencatat statistik anonim lewat GoatCounter tanpa cookie: alamat halaman, situs perujuk, jenis peramban, lebar layar, dan perkiraan negara (alamat IP tidak disimpan). Foto tidak pernah ikut dikirim. Situs ini dihosting di GitHub Pages; seperti layanan hosting lain, GitHub dapat mencatat data teknis kunjungan seperti alamat IP sesuai kebijakan privasinya.</p>
   <h2>Tautan keluar</h2>
   <p>Tautan ke Saweria dan situs lain dibuka di situs tersebut dan mengikuti kebijakan privasi masing-masing.</p>
 </section>""",
