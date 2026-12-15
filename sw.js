@@ -1,5 +1,5 @@
 // PasFotoku service worker: dibuat oleh _src/build.py dari _src/sw.template.js
-const VERSI = '9f577c2b78';
+const VERSI = '9f577c2b78s';
 const CACHE_HALAMAN = 'pasfotoku-halaman-' + VERSI;
 const CACHE_AI = 'pasfotoku-ai';
 const INTI = ["./", "assets/css/style.css?v=10364e7052", "assets/js/app.js?v=7c9debcd54", "assets/js/pdf.js?v=98799ceaf1", "assets/js/worker.js?v=7a3e2318f5", "assets/fonts/instrument-sans.woff2", "assets/img/favicon.svg", "manifest.webmanifest"];
