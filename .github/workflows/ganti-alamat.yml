@@ -1,0 +1,21 @@
+name: Ganti alamat situs
+# Dipakai sekali saat pindah ke domain sendiri, lalu berkas ini dihapus.
+on:
+  push:
+    paths: ['.github/workflows/ganti-alamat.yml']
+permissions:
+  contents: write
+jobs:
+  ganti:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ganti alamat lama dengan domain baru
+        run: |
+          set -eu
+          git grep -lIz 'rahmat24434\.github\.io' -- . ':!.github' | xargs -0 -r sed -i 's/rahmat24434\.github\.io/urusanku.id/g'
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git diff --cached --quiet || git commit -qm 'Pindah alamat ke urusanku.id'
+          git push
