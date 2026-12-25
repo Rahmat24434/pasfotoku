@@ -566,7 +566,7 @@ def h_privasi(akar):
   <h2>Bahan AI yang tersimpan</h2>
   <p>Saat pertama dipakai, browser mengunduh model AI dari situs ini lalu menyimpannya di penyimpanan browser supaya pemakaian berikutnya cepat. Kamu bisa menghapusnya kapan saja dengan menghapus data situs di pengaturan browser.</p>
   <h2>Cookie dan statistik</h2>
-  <p>PasFotoku tidak memakai cookie atau iklan. Untuk mengetahui jumlah pengunjung dan fitur yang paling sering dipakai, situs ini mencatat statistik anonim lewat GoatCounter tanpa cookie: alamat halaman, situs perujuk, jenis peramban, lebar layar, dan perkiraan negara (alamat IP tidak disimpan). Foto tidak pernah ikut dikirim. Situs ini dihosting di GitHub Pages; seperti layanan hosting lain, GitHub dapat mencatat data teknis kunjungan seperti alamat IP sesuai kebijakan privasinya.</p>
+  <p>PasFotoku tidak memakai cookie atau iklan. Untuk mengetahui jumlah pengunjung dan fitur yang paling sering dipakai, situs ini mencatat statistik anonim lewat GoatCounter tanpa cookie: alamat halaman, situs perujuk, jenis peramban, lebar layar, dan perkiraan negara (alamat IP tidak disimpan). Foto tidak pernah ikut dikirim. Bila halaman gagal berjalan, pesan galat teknisnya dicatat tanpa isianmu. Kalau kamu menekan tombol suka atau mengirim masukan, pilihan dan tulisanmu disimpan bersama alamat halaman dan jenis perangkat di Google Sheets milik pembuat situs. Nama atau kontak hanya ada bila kamu menulisnya. Situs ini dihosting di GitHub Pages; seperti layanan hosting lain, GitHub dapat mencatat data teknis kunjungan seperti alamat IP sesuai kebijakan privasinya.</p>
   <h2>Tautan keluar</h2>
   <p>Tautan ke Saweria dan situs lain dibuka di situs tersebut dan mengikuti kebijakan privasi masing-masing.</p>
 </section>""",
@@ -593,7 +593,7 @@ def kaki(akar):
     <div><h2>Alat lain</h2><ul>{saudara}</ul></div>
     <div><h2>PasFotoku</h2><p>Gratis, tanpa iklan, dan fotomu tetap di perangkatmu.</p><p><a href="{SAWERIA}" target="_blank" rel="noopener">Dukung di Saweria</a></p></div>
   </div>
-</footer>"""
+<p class="pembuat" style="margin:0;padding:6px 20px 26px;text-align:center;font-size:.92em">Bagian dari <a href="https://urusanku.id/">Urusanku</a>. <span style="white-space:nowrap">Created by <b>Rahmat Ridhatullah</b></span></p></footer>"""
 
 
 def cfg(akar):
