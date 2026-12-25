@@ -1,6 +1,6 @@
 # PasFotoku
 
-Ganti latar pas foto jadi merah, biru, atau putih langsung di browser: https://rahmat24434.github.io/pasfotoku/
+Ganti latar pas foto jadi merah, biru, atau putih langsung di browser: https://urusanku.id/pasfotoku/
 
 - AI pemisah latar (MODNet) dan pendeteksi wajah (Ultra-Light Face Detector) berjalan di perangkat pengguna lewat ONNX Runtime Web. Foto tidak diunggah ke server.
 - Ukuran 2x3, 3x4, 4x6, 3,5x4,5, atau ukuran bebas (mm/piksel); unduh JPG 300 dpi dengan batas ukuran berkas.

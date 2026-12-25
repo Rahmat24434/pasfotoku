@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Membangun situs statis PasFotoku (GitHub Pages: rahmat24434.github.io/pasfotoku/).
+"""Membangun situs statis PasFotoku (GitHub Pages: urusanku.id/pasfotoku/).
 
 Jalankan dari akar repo:  python3 _src/build.py
 Halaman dibuat dari daftar HALAMAN di bawah; aset diberi nomor versi dari isi berkasnya.
@@ -7,21 +7,21 @@ Halaman dibuat dari daftar HALAMAN di bawah; aset diberi nomor versi dari isi be
 import hashlib, html, json, os, re, datetime
 
 AKAR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITUS = "https://rahmat24434.github.io/pasfotoku/"
+SITUS = "https://urusanku.id/pasfotoku/"
 SAWERIA = "https://saweria.co/raditsalju"
 HARI_INI = datetime.date.today().isoformat()
 ORT = "assets/vendor/ort-1.31.1"
 
 SAUDARA = [
-    ("https://rahmat24434.github.io/alatku/", "Alatku", "Kompres PDF dan foto, ubah ukuran gambar"),
-    ("https://rahmat24434.github.io/cvku/", "CVku", "Buat CV ATS dan surat lamaran"),
-    ("https://rahmat24434.github.io/siapcpns/", "SiapCPNS", "Latihan soal dan simulasi CAT"),
-    ("https://rahmat24434.github.io/hitungku/", "Hitungku", "Kalkulator gaji, PPh 21, dan THR"),
-    ("https://rahmat24434.github.io/psikotesku/", "Psikotesku", "Latihan psikotes Kraepelin dan Pauli"),
-    ("https://rahmat24434.github.io/suratku/", "Suratku", "Surat izin, nota dinas, dan kuitansi"),
-    ("https://rahmat24434.github.io/tanahku/", "Tanahku", "Hitung luas tanah dan satuan daerah"),
-    ("https://rahmat24434.github.io/pangkatku/", "Pangkatku", "Angka kredit, kenaikan pangkat, dan pensiun PNS"),
-    ("https://rahmat24434.github.io/bendaharaku/", "Bendaharaku", "Hitung pajak belanja dan honorarium"),
+    ("https://urusanku.id/alatku/", "Alatku", "Kompres PDF dan foto, ubah ukuran gambar"),
+    ("https://urusanku.id/cvku/", "CVku", "Buat CV ATS dan surat lamaran"),
+    ("https://urusanku.id/siapcpns/", "SiapCPNS", "Latihan soal dan simulasi CAT"),
+    ("https://urusanku.id/hitungku/", "Hitungku", "Kalkulator gaji, PPh 21, dan THR"),
+    ("https://urusanku.id/psikotesku/", "Psikotesku", "Latihan psikotes Kraepelin dan Pauli"),
+    ("https://urusanku.id/suratku/", "Suratku", "Surat izin, nota dinas, dan kuitansi"),
+    ("https://urusanku.id/tanahku/", "Tanahku", "Hitung luas tanah dan satuan daerah"),
+    ("https://urusanku.id/pangkatku/", "Pangkatku", "Angka kredit, kenaikan pangkat, dan pensiun PNS"),
+    ("https://urusanku.id/bendaharaku/", "Bendaharaku", "Hitung pajak belanja dan honorarium"),
 ]
 
 
@@ -416,7 +416,7 @@ h_3x4 = h_ukuran_halaman(
 <section>
   <h2>Untuk formulir daring yang membatasi ukuran berkas</h2>
   <p>Banyak formulir hanya menerima JPG di bawah 200 KB atau 500 KB. Pilih batasnya di <strong>Batas ukuran berkas</strong> sebelum mengunduh. PasFotoku menurunkan kualitas kompresi sedikit demi sedikit sampai berkasnya muat, tanpa mengubah ukuran 3x4.</p>
-  <p>Untuk mengecilkan berkas lain seperti scan ijazah atau KTP, pakai <a href="https://rahmat24434.github.io/alatku/" target="_blank" rel="noopener">Alatku</a>.</p>
+  <p>Untuk mengecilkan berkas lain seperti scan ijazah atau KTP, pakai <a href="https://urusanku.id/alatku/" target="_blank" rel="noopener">Alatku</a>.</p>
 </section>""")
 
 h_4x6 = h_ukuran_halaman(
